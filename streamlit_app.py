@@ -1,6 +1,7 @@
 import streamlit as st
 import arr_pax_reader_v2 as my_script
-from io import BytesIO
+#from io import BytesIO
+import io
 import openpyxl
 
 st.title("✈️➡️🖥️")
@@ -32,7 +33,7 @@ if uploaded_file:
                 df,name_xlsx = my_script.transfer(html_str)
 
                 # Export xlsx
-                output = BytesIO()
+                output = io.BytesIO()
                 df.to_excel(output, index=False, engine="openpyxl")
                 output.seek(0)
 
